@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calculadora Yuan → Real</title>
+  <title>Calculadora China (Yuan ¥ → Real)</title>
 </head>
 <body style="margin: 0; padding: 10px; display: flex; justify-content: center; background: transparent;">
 
   <div id="calc-cny-box" style="width: 100%; max-width: 320px; padding: 20px; border: 1px solid #e0e0e0; border-radius: 14px; font-family: Arial, sans-serif; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); box-sizing: border-box;">
-    <h3 style="margin: 0 0 14px 0; font-size: 16px; color: #222; text-align: center;">Calculadora (¥ → R$)</h3>
+    <h3 style="margin: 0 0 14px 0; font-size: 16px; color: #222; text-align: center;">China — Yuan (¥ → R$)</h3>
     
     <label for="valor-cny" style="display: block; font-size: 13px; color: #555; margin-bottom: 6px;">Valor do item em Yuan (¥):</label>
     <div style="display: flex; align-items: center; border: 1px solid #ccc; border-radius: 8px; padding: 8px 12px; margin-bottom: 14px; background: #fafafa;">
@@ -23,12 +23,13 @@
   </div>
 
   <script>
-    let cotacaoYuan = 0.85;
+    let cotacaoYuan = 0.85; // Valor de reserva caso a internet oscile
 
-    const TAXA_PROXY = 1.05;     // +5% proxy
-    const TAXA_SPREAD = 1.05;    // +5% spread
-    const TAXA_IOF = 1.0399;     // +3,99% IOF
-    const TAXA_CEG = 1.03;       // +3% sua taxa
+    // Taxas: +5% Proxy, +5% Spread, +4% IOF, +1% sua taxa CEG
+    const TAXA_PROXY = 1.05;     // +5% taxa proxy
+    const TAXA_SPREAD = 1.05;    // +5% taxa spread
+    const TAXA_IOF = 1.04;       // +4% IOF
+    const TAXA_CEG = 1.01;       // +1% sua taxa CEG
 
     const inputCny = document.getElementById('valor-cny');
     const displayBrl = document.getElementById('resultado-brl');
@@ -60,8 +61,8 @@
       const comIof = comSpread * TAXA_IOF;
       const valorExato = comIof * TAXA_CEG;
 
-      // Arredonda sempre para cima (sem centavos quebrados)
-      const valorArredondado = Math.ceil(valorExato);
+      // Arredondamento padrão para Real inteiro
+      const valorArredondado = Math.round(valorExato);
 
       displayBrl.textContent = valorArredondado.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
